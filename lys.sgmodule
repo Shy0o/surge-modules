@@ -1,0 +1,20 @@
+#!name=萝幼社（Surge）
+#!desc=解锁金币/VIP 视频、去广告及漫画限制。需开启 MITM 并信任证书。
+#!author=89996462 / Surge conversion by Shy0o
+#!homepage=https://github.com/Shy0o/surge-modules
+
+[Script]
+lys-video-request = type=http-request,pattern=^https?:\/\/oihqwlma\.00po\.shop\/api\/app\/vid\/m3u8\/.*,requires-body=false,script-path=https://raw.githubusercontent.com/Shy0o/surge-modules/main/scripts/lys-video-surge.js,script-update-interval=86400,timeout=10
+lys-page-request = type=http-request,pattern=^https?:\/\/.*\.00po\.shop\/.*,requires-body=false,script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/lysad.js,script-update-interval=86400,timeout=10
+lys-page-response = type=http-response,pattern=^https?:\/\/.*\.00po\.shop\/.*,requires-body=true,max-size=2097152,script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/lysad.js,script-update-interval=86400,timeout=10
+
+[URL Rewrite]
+^https?:\/\/api-dc-prod-\d+\.cyou\/ _ reject
+^https?:\/\/api-dc2-prod-\d+\.cyou\/ _ reject
+^https?:\/\/.*\.eqfx9bas\.cc\/ _ reject
+^https?:\/\/.*\.yihaici\.(?:top|com)\/ _ reject
+^https?:\/\/.*\.epuf3tk\.cc\/ _ reject
+^https?:\/\/[^\/]+\/upload_01\/ads\/ _ reject
+
+[MITM]
+hostname = %APPEND% oihqwlma.00po.shop, *.00po.shop, *.oukky-lys.shop, *.cyou, *.eqfx9bas.cc, *.yihaici.top, *.yihaici.com, *.epuf3tk.cc
